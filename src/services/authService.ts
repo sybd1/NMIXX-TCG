@@ -1,3 +1,4 @@
+import { resolveAvatarUrl } from '../utils/avatar';
 import {
   signInWithPopup,
   signInWithCustomToken,
@@ -238,7 +239,6 @@ export class AuthService {
 
         const uid = `goog_${fbUser.uid}`;
         const email = fbUser.email || `${fbUser.uid.substring(0, 8)}@gmail.com`;
-        const avatarUrl = fbUser.photoURL || '/cards/card_003.webp';
         
         // 🛡️ 기존 Firestore 계정 프로필 우선 조회 (커스텀 닉네임 보존)
         const existingProfile = await this.fetchExistingProfile(uid);
@@ -279,7 +279,8 @@ export class AuthService {
           provider: 'google',
           email,
           displayName: sanitizeDisplayName(displayName),
-          avatarUrl: existingProfile?.avatarUrl || avatarUrl,
+          // 구글 프로필 사진은 쓰지 않고 엔믹스 멤버 카드 사진을 쓴다
+          avatarUrl: resolveAvatarUrl(existingProfile?.avatarUrl, uid, avatarMemberId),
           avatarMemberId,
           createdAt: Date.now(),
           lastLoginAt: Date.now(),
@@ -377,7 +378,6 @@ export class AuthService {
     }
 
     const kakaoAccount = res.kakao_account;
-    const profileImg = kakaoAccount?.profile?.profile_image_url || '/cards/card_002.webp';
     const email = kakaoAccount?.email || `kakao_${kakaoId}@kakao.com`;
 
     // 🔑 [1순위] localStorage 기존 세션 확인 — 닉네임 변경 즉시 반영됨
@@ -389,16 +389,16 @@ export class AuthService {
 
     let nickname = '';
     let avatarMemberId = 'HAEWON';
-    let avatarUrl = profileImg;
+    let avatarUrl: string | undefined;
 
     if (hasSameUidSession && existingLocalSession) {
       nickname = existingLocalSession.displayName;
       avatarMemberId = existingLocalSession.avatarMemberId || 'HAEWON';
-      avatarUrl = existingLocalSession.avatarUrl || profileImg;
+      avatarUrl = existingLocalSession.avatarUrl;
     } else if (existingProfile && existingProfile.displayName) {
       nickname = existingProfile.displayName;
       avatarMemberId = existingProfile.avatarMemberId || 'HAEWON';
-      avatarUrl = existingProfile.avatarUrl || profileImg;
+      avatarUrl = existingProfile.avatarUrl;
     } else {
       nickname = customName?.trim() || kakaoAccount?.profile?.nickname || `카카오_엔써_${kakaoId.substring(0, 4)}`;
 
@@ -415,7 +415,8 @@ export class AuthService {
       provider: 'kakao',
       email,
       displayName: sanitizeDisplayName(nickname),
-      avatarUrl,
+      // 카카오 프로필 사진은 쓰지 않고 엔믹스 멤버 카드 사진을 쓴다
+      avatarUrl: resolveAvatarUrl(avatarUrl, uid, avatarMemberId),
       avatarMemberId,
       createdAt: existingLocalSession?.createdAt || Date.now(),
       lastLoginAt: Date.now(),
@@ -699,7 +700,7 @@ export class AuthService {
               provider: 'google',
               email: fbUser.email || `nswer_${fbUser.uid.substring(0, 6)}@gmail.com`,
               displayName: sanitizeDisplayName(existing?.displayName || fbUser.displayName || `엔써_${fbUser.uid.substring(0, 5)}`),
-              avatarUrl: existing?.avatarUrl || fbUser.photoURL || '/cards/card_003.webp',
+              avatarUrl: resolveAvatarUrl(existing?.avatarUrl, uid, existing?.avatarMemberId || 'SULLYOON'),
               avatarMemberId: existing?.avatarMemberId || 'SULLYOON',
               createdAt: Date.now(),
               lastLoginAt: Date.now(),

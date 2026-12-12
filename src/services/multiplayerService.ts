@@ -1,3 +1,4 @@
+import { resolveAvatarUrl } from '../utils/avatar';
 import {
   collection,
   doc,
@@ -147,9 +148,11 @@ export class MultiplayerService {
               data.displayName = 'anjffhrkwl';
             }
 
+            // 구글·카카오 프로필 사진 대신 엔믹스 멤버 카드 사진을 보여준다 (화면 표시에서만, DEC-023)
             entries.push({
               ...data,
               uid,
+              avatarUrl: resolveAvatarUrl(data.avatarUrl, uid, data.avatarMemberId),
             });
           });
         }
@@ -208,7 +211,7 @@ export class MultiplayerService {
       const payload: LeaderboardEntry = {
         uid: user.id,
         displayName: sanitizeDisplayName(user.displayName),
-        avatarUrl: user.avatarUrl,
+        avatarUrl: resolveAvatarUrl(user.avatarUrl, user.id, user.avatarMemberId || 'SULLYOON'),
         avatarMemberId: user.avatarMemberId || 'SULLYOON',
         uniqueCardCount: stats.uniqueCardCount,
         collectionRate: stats.collectionRate,
@@ -402,7 +405,7 @@ export class MultiplayerService {
       snapshot.forEach(docSnap => {
         const data = docSnap.data() as Omit<CardTradeListing, 'id'>;
         if (data.status === 'OPEN') {
-          list.push({ id: docSnap.id, ...data });
+          list.push({ id: docSnap.id, ...data, sellerAvatar: resolveAvatarUrl(data.sellerAvatar, data.sellerUid || docSnap.id) });
         }
       });
 
@@ -429,7 +432,7 @@ export class MultiplayerService {
       const docRef = await addDoc(collection(db, 'nmixx_tcg_market'), {
         sellerUid: user.id,
         sellerName: user.displayName,
-        sellerAvatar: user.avatarUrl,
+        sellerAvatar: resolveAvatarUrl(user.avatarUrl, user.id, user.avatarMemberId),
         offeredCardId: offeredCard.id,
         offeredCardName: offeredCard.name,
         offeredRarity: offeredCard.rarity,
@@ -489,7 +492,7 @@ export class MultiplayerService {
         return {
           uid,
           displayName: data.displayName || '엔써_교환자',
-          avatarUrl: data.avatarUrl || '/cards/card_001.webp',
+          avatarUrl: resolveAvatarUrl(data.avatarUrl, uid, data.avatarMemberId),
           avatarMemberId: data.avatarMemberId || 'SULLYOON',
           uniqueCardCount: data.uniqueCardCount || 0,
           collectionRate: data.collectionRate || 0,

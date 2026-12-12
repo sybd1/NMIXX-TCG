@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Link2, Check, Share2, Star } from 'lucide-react';
 import { UserAccount } from '../../types/auth';
+import { resolveAvatarUrl } from '../../utils/avatar';
 
 interface ShareBadgeModalProps {
   isOpen: boolean;
@@ -148,9 +149,7 @@ export const ShareBadgeModal: React.FC<ShareBadgeModalProps> = ({
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
             <div style={{ width: 48, height: 48, borderRadius: 14, overflow: 'hidden', border: '2px solid rgba(168,85,247,0.6)', background: '#1e1b4b', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              {user.avatarUrl
-                ? <img src={user.avatarUrl} alt={user.displayName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} crossOrigin="anonymous" />
-                : <span style={{ fontSize: 22, color: '#a855f7' }}>♪</span>}
+              <img src={resolveAvatarUrl(user.avatarUrl, user.id, user.avatarMemberId)} alt={user.displayName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} crossOrigin="anonymous" />
             </div>
             <div>
               <div style={{ fontSize: 16, fontWeight: 900, color: '#fff' }}>{user.displayName}</div>
