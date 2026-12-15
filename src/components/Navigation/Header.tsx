@@ -56,7 +56,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'achievements', label: 'ACHIEVEMENTS' },
     { id: 'ranking', label: 'RANKING' },
     { id: 'settings', label: 'INFORMATION' },
-    // { id: 'patch-notes', label: 'PATCH NOTES' },
+    { id: 'patch-notes', label: 'PATCH NOTES' },
   ];
 
   return (
@@ -91,7 +91,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 key={tab.id}
                 onClick={() => onSelectTab(tab.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all cursor-pointer ${
+                className={`px-2 xl:px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all cursor-pointer ${
                   isSelected
                     ? 'bg-gradient-to-r from-pink-600/40 via-purple-600/40 to-amber-500/30 text-white border border-pink-400/50 shadow-md shadow-pink-950/50 scale-[1.02]'
                     : 'text-slate-400 hover:text-slate-100 hover:bg-white/5 border border-transparent'

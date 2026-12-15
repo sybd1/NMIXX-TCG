@@ -6,6 +6,28 @@ export interface PatchNote {
   changes: string[];
 }
 
+// 버전이 발행되지 않은 변경은 날짜를 기준으로 공개 목록에 표시한다.
+export const RECENT_UPDATES: PatchNote[] = [
+  {
+    version: '개선 기록',
+    date: '2026.12.12',
+    title: '랭킹의 프로필 이미지 변경',
+    changes: ['랭킹에 선택한 NMIXX 멤버의 카드 이미지가 표시되도록 변경했습니다.'],
+  },
+  {
+    version: '개선 기록',
+    date: '2026.11.26',
+    title: '카카오 계정의 수집 기록 저장 개선',
+    changes: ['카카오 로그인을 Firebase 인증과 연결해 로그인한 이용자의 카드와 재화 기록을 기기 간에 이어갈 수 있도록 했습니다.'],
+  },
+  {
+    version: '개선 기록',
+    date: '2026.11.10',
+    title: '다시 연 팩의 카드 지급과 잔액 표시 수정',
+    changes: ['팩을 다시 열 때 코인이 차감되고 받은 카드가 도감에 반영되도록 수정했습니다.'],
+  },
+];
+
 export const PATCH_NOTES: PatchNote[] = [
   {
     version: 'v1.6.3',

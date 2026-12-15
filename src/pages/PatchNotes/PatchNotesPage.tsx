@@ -1,17 +1,21 @@
 import React, { useState } from 'react';
-import { PATCH_NOTES, PatchNote } from '../../data/patchNotes';
+import { PATCH_NOTES, RECENT_UPDATES } from '../../data/patchNotes';
 import { ChevronLeft, ChevronRight, FileText, Sparkles, Clock } from 'lucide-react';
 
 const ITEMS_PER_PAGE = 20;
+const visibleUpdates = [...RECENT_UPDATES, ...PATCH_NOTES].map((note, index) => ({
+  ...note,
+  isLatest: index === 0,
+}));
 
 export const PatchNotesPage: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
 
-  const totalItems = PATCH_NOTES.length;
+  const totalItems = visibleUpdates.length;
   const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
 
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-  const currentItems = PATCH_NOTES.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  const currentItems = visibleUpdates.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
   const handlePageChange = (page: number) => {
     if (page < 1 || page > totalPages) return;
@@ -32,7 +36,7 @@ export const PatchNotesPage: React.FC = () => {
               패치 내역 (PATCH NOTES)
             </h1>
             <p className="text-xs font-mono text-slate-400 mt-0.5">
-              NMIXX TCG의 모든 업데이트 및 개선 이력을 최신순으로 확인하세요.
+              NMIXX TCG의 버전별 패치와 주요 개선 사항을 최신순으로 확인하세요.
             </p>
           </div>
         </div>
@@ -46,9 +50,9 @@ export const PatchNotesPage: React.FC = () => {
 
       {/* 2. Lightweight Static Patch List */}
       <div className="w-full flex flex-col gap-4">
-        {currentItems.map((note: PatchNote) => (
+        {currentItems.map((note) => (
           <article
-            key={note.version}
+            key={`${note.version}-${note.date}`}
             className={`w-full p-4 sm:p-5 rounded-2xl border transition-all ${
               note.isLatest
                 ? 'bg-gradient-to-br from-purple-950/40 via-void-900/90 to-void-950 border-purple-500/50 shadow-lg shadow-purple-950/30'

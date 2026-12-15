@@ -29,7 +29,7 @@ import { HomePage } from './pages/Home/HomePage';
 import { CollectionPage } from './pages/Collection/CollectionPage';
 import { AchievementsPage } from './pages/Achievements/AchievementsPage';
 import { RankingPage } from './pages/Ranking/RankingPage';
-// import { PatchNotesPage } from './pages/PatchNotes/PatchNotesPage';
+import { PatchNotesPage } from './pages/PatchNotes/PatchNotesPage';
 import { SettingsPage } from './pages/Settings/SettingsPage';
 import { getCompletedAchievementCategories } from './data/achievements';
 
@@ -409,7 +409,7 @@ export const App: React.FC = () => {
           />
         )}
 
-        {/* {currentTab === 'patch-notes' && <PatchNotesPage />} */}
+        {currentTab === 'patch-notes' && <PatchNotesPage />}
       </main>
 
       {/* 🔮 3.5. Web Disclaimer Footer */}

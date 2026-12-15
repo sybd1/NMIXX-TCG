@@ -1,5 +1,5 @@
 import React from 'react';
-import { Package, Layers, Award, Trophy, Info } from 'lucide-react';
+import { Package, Layers, Award, Trophy, Info, FileText } from 'lucide-react';
 import { NavTab } from '../../types/game';
 
 interface BottomNavProps {
@@ -15,7 +15,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ currentTab, onSelectTab })
     { id: 'achievements', label: 'ACHIEVE', icon: Award },
     { id: 'ranking', label: 'RANK', icon: Trophy },
     { id: 'settings', label: 'INFO', icon: Info },
-    // { id: 'patch-notes', label: 'PATCH', icon: FileText },
+    { id: 'patch-notes', label: 'PATCH', icon: FileText },
   ];
 
   return (
